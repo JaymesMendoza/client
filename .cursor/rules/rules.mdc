@@ -1,0 +1,111 @@
+---
+description: Powerful project rules for Ant Design + React + TypeScript + Firebase
+globs:
+alwaysApply: true
+---
+
+# 🚀 Project Vibe Rules
+
+## 🛠 Tech Foundation
+- **Frontend**: React 18+ with TypeScript
+- **UI Library**: Ant Design (antd)
+- **Backend**: Firebase (Auth, Firestore, Hosting)
+- **Build Tool**: Vite
+- **Styling**: Ant Design theming + custom CSS modules (only if needed)
+
+---
+
+## 📏 Code Standards
+
+### 🔹 TypeScript
+- Use **strict mode** at all times
+- Define **interfaces** for props, API data, Firestore docs
+- Prefer `interface` over `type` for objects (except unions)
+- No `any` — use `unknown` if absolutely necessary
+- Use Firestore **converters** for type safety
+
+### 🔹 React Components
+- Functional components only, with hooks
+- Keep components **under 200 lines** → move logic to hooks
+- Use `React.memo` for heavy UI
+- Separate **UI (components)** vs **logic (hooks/services)**
+- Always provide **loading + error states** for Firebase ops
+
+### 🔹 Ant Design
+- Import individually: `import { Button } from 'antd'`
+- Use **Form.Item rules** for validation
+- Use **Row / Col** grid for layouts
+- Theme everything via **ConfigProvider** (avoid hardcoded colors)
+- Use **message/notification** for feedback (no custom toasts unless required)
+
+### 🔹 Firebase Integration
+- Modular SDK (v9+) only
+- Wrap calls in **try/catch** with error handling
+- Show **loading UI** for async ops
+- Enable **offline persistence** in Firestore
+- Validate data **before writes**
+- Handle auth state with `onAuthStateChanged`
+
+---
+
+## 🗂 File & Naming Structure
+
+src/
+├── components/ # Dumb UI
+├── pages/ # Routed screens
+├── hooks/ # Custom hooks
+├── services/ # Firebase logic
+├── types/ # TS interfaces/types
+├── utils/ # Helpers
+├── contexts/ # React contexts
+└── config/ # App/Firebase configs
+
+markdown
+Copy
+Edit
+
+- Components → PascalCase (`UserCard.tsx`)
+- Hooks → camelCase, start with `use` (`useAuth.ts`)
+- Services → PascalCase + `Service` (`AuthService.ts`)
+- Types/Interfaces → PascalCase (`UserData`)
+- Constants → UPPER_SNAKE_CASE (`FIRESTORE_LIMIT`)
+
+---
+
+## ⚡ Performance
+- Code-split routes with `React.lazy`
+- Memoize heavy logic (`useMemo`, `useCallback`)
+- Use Firestore queries with **pagination** (`startAfter`)
+- Import only what’s needed from antd
+- Enable Firestore **offline mode**
+
+---
+
+## 🛡 Error & Security
+- Centralize error handling in `services/errors.ts`
+- Use **antd messages** for user-facing errors
+- Retry network-failed Firebase ops
+- Never expose Firebase secrets in client code
+- Validate **all inputs** before DB writes
+- Lock Firestore with strict **Security Rules**
+
+---
+
+## ✅ Testing & Workflow
+- Use **React Testing Library** for components
+- Mock Firebase services in tests
+- Test Firestore rules with **Firebase Emulator**
+- Always run **TypeScript strict mode**
+- Enforce ESLint + Prettier
+- Manage envs with `.env.development`, `.env.production`, `.env.staging`
+
+---
+
+## 🌟 Developer Vibe Code (Golden Rules)
+1. If it’s not **typed**, it doesn’t ship  
+2. If it’s **over 200 lines**, split it  
+3. If Ant Design has it → use it  
+4. Firebase ops = always **loading + error UI**  
+5. Code must be **readable in one pass**  
+6. Respect **folder structure** (no dumping files randomly)  
+7. Consistency > Cleverness → code should **flow, not confuse**  
